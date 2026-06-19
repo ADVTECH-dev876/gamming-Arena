@@ -1,425 +1,604 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎮 Game Arena</title>
-  <style>
-    /* ── reset & base ── */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎮 Game Arena</title>
+    <style>
+        /* ── reset & base ── */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-      background: #0b0e14;
-      color: #f0f4fa;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem 1rem;
-    }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0b0e14;
+            color: #f0f4fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
 
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(135deg, #f7971e, #ffd200);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.25rem;
-      text-shadow: 0 0 30px rgba(255, 210, 0, 0.15);
-    }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 30px rgba(255, 210, 0, 0.15);
+        }
 
-    .subhead {
-      color: #8892a8;
-      margin-bottom: 2.5rem;
-      font-size: 1.1rem;
-      border-bottom: 1px solid #2a2f3a;
-      padding-bottom: 0.75rem;
-      text-align: center;
-    }
+        .subhead {
+            color: #8892a8;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #2a2f3a;
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
-    .subhead span {
-      background: #1e242d;
-      padding: 0.2rem 0.8rem;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      color: #f7971e;
-    }
+        .subhead .badge {
+            background: #1e2430;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #ffd200;
+            border: 1px solid #2f3847;
+            letter-spacing: 0.5px;
+        }
 
-    /* ── game grid ── */
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1.25rem;
-      width: 100%;
-      max-width: 1300px;
-      margin-bottom: 2.5rem;
-    }
+        /* ── game grid ── */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 1300px;
+            margin-bottom: 3rem;
+        }
 
-    .game-card {
-      background: #161b24;
-      border-radius: 20px;
-      padding: 0.75rem 0.75rem 1rem;
-      text-align: center;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s;
-      border: 1px solid #282f3a;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
+        .game-card {
+            background: #161b24;
+            border-radius: 20px;
+            padding: 0.75rem 0.75rem 1rem;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s;
+            border: 1px solid #282f3a;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+        }
 
-    .game-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
-      border-color: #f7971e;
-    }
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+            border-color: #f7971e;
+        }
 
-    .game-thumb {
-      width: 100%;
-      height: 120px;
-      background: #1e242d;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+        .game-card .click-hint {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            font-size: 0.6rem;
+            background: rgba(247, 151, 30, 0.15);
+            color: #f7971e;
+            padding: 0.15rem 0.6rem;
+            border-radius: 40px;
+            border: 1px solid rgba(247, 151, 30, 0.2);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            letter-spacing: 0.3px;
+            font-weight: 600;
+        }
 
-    .game-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
+        .game-card:hover .click-hint {
+            opacity: 1;
+        }
 
-    .game-card:hover .game-thumb img {
-      transform: scale(1.03);
-    }
+        /* ── thumbnail image ── */
+        .game-thumb {
+            width: 100%;
+            height: 120px;
+            background: #1e242d;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
 
-    .game-thumb .icon-fallback {
-      font-size: 2.8rem;
-      opacity: 0.6;
-      user-select: none;
-      background: #252e3a;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+        .game-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
 
-    .game-card .title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      line-height: 1.3;
-      margin-bottom: 0.5rem;
-      color: #e8edf5;
-      word-break: break-word;
-      padding: 0 2px;
-    }
+        .game-card:hover .game-thumb img {
+            transform: scale(1.03);
+        }
 
-    .play-btn {
-      background: linear-gradient(135deg, #f7971e, #ffd200);
-      border: none;
-      border-radius: 40px;
-      padding: 0.55rem 1.2rem;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: #0b0e14;
-      cursor: pointer;
-      transition: 0.2s ease;
-      box-shadow: 0 4px 12px rgba(247, 151, 30, 0.3);
-      width: 100%;
-      max-width: 140px;
-      letter-spacing: 0.3px;
-      pointer-events: auto;
-    }
+        /* fallback icon (shown if image fails) */
+        .game-thumb .icon-fallback {
+            font-size: 2.8rem;
+            opacity: 0.6;
+            user-select: none;
+            background: #252e3a;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .play-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 6px 20px rgba(247, 151, 30, 0.5);
-    }
+        .game-card .title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.3;
+            margin-bottom: 0.6rem;
+            color: #e8edf5;
+            word-break: break-word;
+            padding: 0 2px;
+        }
 
-    /* ── iframe player ── */
-    .player-section {
-      width: 100%;
-      max-width: 1300px;
-      background: #10141c;
-      border-radius: 28px;
-      padding: 1.5rem 1.5rem 1.8rem;
-      border: 1px solid #282f3a;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
-      margin-top: 0.5rem;
-      display: none;
-    }
+        .game-card .title .icon-inline {
+            margin-right: 4px;
+        }
 
-    .player-section.active {
-      display: block;
-    }
+        .play-btn {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            border: none;
+            border-radius: 40px;
+            padding: 0.6rem 1.4rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #0b0e14;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 4px 12px rgba(247, 151, 30, 0.3);
+            width: 100%;
+            max-width: 140px;
+            letter-spacing: 0.3px;
+            position: relative;
+            z-index: 2;
+        }
 
-    .player-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.8rem 1.2rem;
-      margin-bottom: 1rem;
-    }
+        .play-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 20px rgba(247, 151, 30, 0.5);
+        }
 
-    .player-header .game-name {
-      font-size: 1.3rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #f7971e, #ffd200);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+        /* small "full page" badge on card */
+        .fullpage-badge {
+            font-size: 0.55rem;
+            color: #6a7a8e;
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .game-card:hover .fullpage-badge {
+            opacity: 1;
+            color: #f7971e;
+        }
 
-    .nav-group {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
+        /* ── iframe player ── */
+        .player-section {
+            width: 100%;
+            max-width: 1300px;
+            background: #10141c;
+            border-radius: 28px;
+            padding: 1.5rem 1.5rem 1.8rem;
+            border: 1px solid #282f3a;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+            margin-top: 0.5rem;
+            display: none;
+        }
 
-    .nav-btn {
-      background: #232a35;
-      border: none;
-      border-radius: 40px;
-      padding: 0.5rem 1.2rem;
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: #e8edf5;
-      cursor: pointer;
-      transition: 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid #333c4a;
-    }
+        .player-section.active {
+            display: block;
+        }
 
-    .nav-btn:hover {
-      background: #2f3847;
-      border-color: #f7971e;
-    }
+        .player-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin-bottom: 1rem;
+        }
 
-    .nav-btn.primary {
-      background: linear-gradient(135deg, #f7971e, #ffd200);
-      color: #0b0e14;
-      border-color: transparent;
-      font-weight: 700;
-    }
+        .player-header .game-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .nav-btn.primary:hover {
-      transform: scale(1.03);
-    }
+        .nav-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
 
-    .iframe-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid #2a2f3a;
-    }
+        .nav-btn {
+            background: #232a35;
+            border: none;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #e8edf5;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #333c4a;
+        }
 
-    .iframe-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+        .nav-btn:hover {
+            background: #2f3847;
+            border-color: #f7971e;
+        }
 
-    .badge-newtab {
-      display: inline-block;
-      background: #2a2f3a;
-      font-size: 0.7rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 20px;
-      color: #8892a8;
-      margin-top: 0.2rem;
-      border: 1px solid #3a414e;
-    }
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #0b0e14;
+            border-color: transparent;
+            font-weight: 700;
+        }
 
-    /* ── responsive ── */
-    @media (max-width: 700px) {
-      h1 { font-size: 2rem; }
-      .game-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.9rem; }
-      .game-thumb { height: 90px; }
-      .player-header { flex-direction: column; align-items: stretch; text-align: center; }
-      .nav-group { justify-content: center; }
-    }
+        .nav-btn.primary:hover {
+            transform: scale(1.03);
+        }
 
-    @media (max-width: 480px) {
-      .game-grid { grid-template-columns: repeat(2, 1fr); }
-      .game-thumb { height: 80px; }
-      .game-card .title { font-size: 0.8rem; }
-      .play-btn { font-size: 0.7rem; padding: 0.4rem 0.6rem; max-width: 100%; }
-    }
-  </style>
+        .nav-btn.fullscreen-btn {
+            background: #1a2230;
+            border-color: #3a4a5a;
+        }
+        .nav-btn.fullscreen-btn:hover {
+            background: #2a3a4a;
+            border-color: #f7971e;
+        }
+
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid #2a2f3a;
+        }
+
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ── toast notification ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e2430;
+            border: 1px solid #2f3847;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #e8edf5;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 999;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast .toast-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .game-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 0.9rem;
+            }
+            .game-thumb {
+                height: 90px;
+            }
+            .player-header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .nav-group {
+                justify-content: center;
+            }
+            .game-card .click-hint {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .game-thumb {
+                height: 80px;
+            }
+            .game-card .title {
+                font-size: 0.8rem;
+            }
+            .play-btn {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.6rem;
+                max-width: 100%;
+            }
+            .fullpage-badge {
+                font-size: 0.45rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <h1>🎮 Game Arena</h1>
-  <div class="subhead">
-    ⬅️ Click card → opens in new tab &nbsp;|&nbsp; <span>▶ Play Now → loads in player with Back/Next</span>
-  </div>
-
-  <!-- ===== GAME GRID ===== -->
-  <div class="game-grid" id="gameGrid"></div>
-
-  <!-- ===== IFRAME PLAYER ===== -->
-  <div class="player-section" id="playerSection">
-    <div class="player-header">
-      <span class="game-name" id="currentGameTitle">Game</span>
-      <div class="nav-group">
-        <button class="nav-btn" id="backBtn">⬅ Back</button>
-        <button class="nav-btn" id="nextBtn">Next ➡</button>
-        <button class="nav-btn primary" id="arenaBtn">🏠 Arena</button>
-      </div>
+    <h1>🎮 Game Arena</h1>
+    <div class="subhead">
+        <span>⬅️ 10 games · live previews + Play Now</span>
+        <span class="badge">🖱️ click card → full page</span>
     </div>
-    <div class="iframe-wrapper">
-      <iframe id="gameFrame" src="" allow="fullscreen"></iframe>
+
+    <!-- ===== GAME GRID ===== -->
+    <div class="game-grid" id="gameGrid"></div>
+
+    <!-- ===== IFRAME PLAYER ===== -->
+    <div class="player-section" id="playerSection">
+        <div class="player-header">
+            <span class="game-name" id="currentGameTitle">Game</span>
+            <div class="nav-group">
+                <button class="nav-btn" id="backBtn">⬅ Back</button>
+                <button class="nav-btn" id="nextBtn">Next ➡</button>
+                <button class="nav-btn fullscreen-btn" id="fullPageBtn">⛶ Full Page</button>
+                <button class="nav-btn primary" id="arenaBtn">🏠 Arena</button>
+            </div>
+        </div>
+        <div class="iframe-wrapper">
+            <iframe id="gameFrame" src="" allow="fullscreen"></iframe>
+        </div>
     </div>
-  </div>
 
-  <script>
-    // ─── GAME DATA ────────────────────────────────────────────────
-    const games = [
-      { id: 0, title: 'Animal Shooter',     url: 'https://animalshooter.vercel.app/',           icon: '🐾' },
-      { id: 1, title: 'Boostape',           url: 'https://car-games-chi.vercel.app/',           icon: '🚗' },
-      { id: 2, title: 'School Escape',      url: 'https://school-escape-three.vercel.app/',     icon: '🏫' },
-      { id: 3, title: 'Zombie Classroom',   url: 'https://zombie-classroom.vercel.app/',        icon: '🧟' },
-      { id: 4, title: 'Color Rush',         url: 'https://color-rush-challenge-lightweight-im.vercel.app/', icon: '🎨' },
-      { id: 5, title: 'Thief Escape',       url: 'https://thief-escape-master.vercel.app/',     icon: '🕵️' },
-      { id: 6, title: 'Gun Shot Challenge', url: 'https://gun-shoot-challenge.vercel.app/',     icon: '🔫' },
-      { id: 7, title: 'Rabbit Smash',       url: 'https://rabiit-smacher.vercel.app/',          icon: '🐰' },
-      { id: 8, title: 'Super Mario',        url: 'https://mario-base-orpin.vercel.app/',        icon: '🍄' },
-      { id: 9, title: 'Neo Snake',          url: 'https://snakegame-lac.vercel.app/',           icon: '🐍' }
-    ];
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">🚀</span>
+        <span id="toastMessage">Opening full page…</span>
+    </div>
 
-    let currentIndex = 0;
+    <script>
+        // ─── GAME DATA ────────────────────────────────────────────────
+        const games = [
+            { id: 0, title: 'Animal Shooter', url: 'https://animalshooter.vercel.app/', icon: '🐾' },
+            { id: 1, title: 'Boostape', url: 'https://car-games-chi.vercel.app/', icon: '🚗' },
+            { id: 2, title: 'School Escape', url: 'https://school-escape-three.vercel.app/', icon: '🏫' },
+            { id: 3, title: 'Zombie Classroom', url: 'https://zombie-classroom.vercel.app/', icon: '🧟' },
+            { id: 4, title: 'Color Rush', url: 'https://color-rush-challenge-lightweight-im.vercel.app/',
+            icon: '🎨' },
+            { id: 5, title: 'Thief Escape', url: 'https://thief-escape-master.vercel.app/', icon: '🕵️' },
+            { id: 6, title: 'Gun Shot Challenge', url: 'https://gun-shoot-challenge.vercel.app/', icon: '🔫' },
+            { id: 7, title: 'Rabbit Smash', url: 'https://rabiit-smacher.vercel.app/', icon: '🐰' },
+            { id: 8, title: 'Super Mario', url: 'https://mario-base-orpin.vercel.app/', icon: '🍄' },
+            { id: 9, title: 'Neo Snake', url: 'https://snakegame-lac.vercel.app/', icon: '🐍' }
+        ];
 
-    // ─── DOM refs ──────────────────────────────────────────────────
-    const gridEl = document.getElementById('gameGrid');
-    const playerSection = document.getElementById('playerSection');
-    const gameFrame = document.getElementById('gameFrame');
-    const currentGameTitle = document.getElementById('currentGameTitle');
-    const backBtn = document.getElementById('backBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const arenaBtn = document.getElementById('arenaBtn');
+        let currentIndex = 0;
 
-    // ─── render grid ──────────────────────────────────────────────
-    function renderGrid() {
-      gridEl.innerHTML = '';
-      games.forEach((game, idx) => {
-        const card = document.createElement('div');
-        card.className = 'game-card';
+        // ─── DOM refs ──────────────────────────────────────────────────
+        const gridEl = document.getElementById('gameGrid');
+        const playerSection = document.getElementById('playerSection');
+        const gameFrame = document.getElementById('gameFrame');
+        const currentGameTitle = document.getElementById('currentGameTitle');
+        const backBtn = document.getElementById('backBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const arenaBtn = document.getElementById('arenaBtn');
+        const fullPageBtn = document.getElementById('fullPageBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
 
-        // Click card → open in new tab (redirect behaviour)
-        card.addEventListener('click', (e) => {
-          // If the click is on the button, we let the button handle it.
-          if (e.target.closest('.play-btn')) return;
-          window.open(game.url, '_blank');
+        let toastTimeout = null;
+
+        // ─── toast helper ─────────────────────────────────────────────
+        function showToast(message, icon = '🚀') {
+            toastMessage.textContent = message;
+            document.querySelector('.toast .toast-icon').textContent = icon;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // ─── render grid with thumbnail images ──────────────────────
+        function renderGrid() {
+            gridEl.innerHTML = '';
+            games.forEach((game, idx) => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.setAttribute('data-index', idx);
+
+                // --- click hint (appears on hover) ---
+                const hint = document.createElement('span');
+                hint.className = 'click-hint';
+                hint.textContent = '↗ full page';
+                card.appendChild(hint);
+
+                // --- thumbnail container ---
+                const thumb = document.createElement('div');
+                thumb.className = 'game-thumb';
+
+                const img = document.createElement('img');
+                const screenshotUrl =
+                    `https://api.microlink.io/?url=${encodeURIComponent(game.url)}&screenshot=true`;
+                img.src = screenshotUrl;
+                img.alt = `${game.title} screenshot`;
+                img.loading = 'lazy';
+                img.crossOrigin = 'anonymous';
+
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const fallback = document.createElement('div');
+                    fallback.className = 'icon-fallback';
+                    fallback.textContent = game.icon;
+                    thumb.appendChild(fallback);
+                };
+
+                thumb.appendChild(img);
+
+                // --- title ---
+                const titleSpan = document.createElement('div');
+                titleSpan.className = 'title';
+                titleSpan.innerHTML = `<span class="icon-inline">${game.icon}</span> ${game.title}`;
+
+                // --- play button ---
+                const btn = document.createElement('button');
+                btn.className = 'play-btn';
+                btn.textContent = '▶ Play Now';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openGameInPlayer(idx);
+                });
+
+                // --- small "full page" hint under button ---
+                const badge = document.createElement('div');
+                badge.className = 'fullpage-badge';
+                badge.textContent = 'click card for full page';
+
+                card.appendChild(thumb);
+                card.appendChild(titleSpan);
+                card.appendChild(btn);
+                card.appendChild(badge);
+
+                // ─── CARD CLICK → full page (NEW FEATURE) ───
+                card.addEventListener('click', (e) => {
+                    // Ignore if click originated from the button (already handled)
+                    if (e.target.closest('.play-btn')) return;
+                    openGameFullPage(idx);
+                });
+
+                gridEl.appendChild(card);
+            });
+        }
+
+        // ─── open game in iframe (Play Now) ──────────────────────────
+        function openGameInPlayer(index) {
+            if (index < 0 || index >= games.length) return;
+            currentIndex = index;
+            const game = games[currentIndex];
+            currentGameTitle.textContent = `${game.icon} ${game.title}`;
+            gameFrame.src = game.url;
+            playerSection.classList.add('active');
+
+            // Scroll player into view smoothly
+            playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ─── open game full page (NEW) ──────────────────────────────
+        function openGameFullPage(index) {
+            if (index < 0 || index >= games.length) return;
+            const game = games[index];
+            // Open in same tab (full page navigation)
+            window.location.href = game.url;
+            // Show a quick toast before navigation (may not be visible long)
+            showToast(`Opening ${game.title}…`, '🚀');
+        }
+
+        // ─── navigation ───────────────────────────────────────────────
+        function goBack() {
+            const newIndex = (currentIndex - 1 + games.length) % games.length;
+            openGameInPlayer(newIndex);
+        }
+
+        function goNext() {
+            const newIndex = (currentIndex + 1) % games.length;
+            openGameInPlayer(newIndex);
+        }
+
+        function goToArena() {
+            playerSection.classList.remove('active');
+            gameFrame.src = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Back to Arena 🏠', '🏠');
+        }
+
+        function goFullPageFromPlayer() {
+            if (currentIndex < 0 || currentIndex >= games.length) return;
+            const game = games[currentIndex];
+            window.location.href = game.url;
+            showToast(`Opening ${game.title} full page…`, '⛶');
+        }
+
+        // ─── attach events ────────────────────────────────────────────
+        backBtn.addEventListener('click', goBack);
+        nextBtn.addEventListener('click', goNext);
+        arenaBtn.addEventListener('click', goToArena);
+        fullPageBtn.addEventListener('click', goFullPageFromPlayer);
+
+        document.addEventListener('keydown', (e) => {
+            if (!playerSection.classList.contains('active')) return;
+            if (e.key === 'ArrowLeft') { e.preventDefault();
+                goBack(); }
+            if (e.key === 'ArrowRight') { e.preventDefault();
+                goNext(); }
+            if (e.key === 'Escape') { goToArena(); }
+            if (e.key === 'f' || e.key === 'F') {
+                if (e.ctrlKey || e.metaKey) return;
+                e.preventDefault();
+                goFullPageFromPlayer();
+            }
         });
 
-        // Thumbnail
-        const thumb = document.createElement('div');
-        thumb.className = 'game-thumb';
-        const img = document.createElement('img');
-        const screenshotUrl = `https://api.microlink.io/?url=${encodeURIComponent(game.url)}&screenshot=true`;
-        img.src = screenshotUrl;
-        img.alt = `${game.title} screenshot`;
-        img.loading = 'lazy';
-        img.crossOrigin = 'anonymous';
-        img.onerror = function () {
-          this.style.display = 'none';
-          const fallback = document.createElement('div');
-          fallback.className = 'icon-fallback';
-          fallback.textContent = game.icon;
-          thumb.appendChild(fallback);
-        };
-        thumb.appendChild(img);
-
-        // Title
-        const titleSpan = document.createElement('div');
-        titleSpan.className = 'title';
-        titleSpan.textContent = game.title;
-
-        // Play Now button → loads in iframe
-        const btn = document.createElement('button');
-        btn.className = 'play-btn';
-        btn.textContent = '▶ Play Now';
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openGame(idx);
-        });
-
-        card.appendChild(thumb);
-        card.appendChild(titleSpan);
-        card.appendChild(btn);
-        gridEl.appendChild(card);
-      });
-    }
-
-    // ─── open game in iframe ──────────────────────────────────────
-    function openGame(index) {
-      if (index < 0 || index >= games.length) return;
-      currentIndex = index;
-      const game = games[currentIndex];
-      currentGameTitle.textContent = `${game.icon} ${game.title}`;
-      gameFrame.src = game.url;
-      playerSection.classList.add('active');
-      playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // ─── navigation ───────────────────────────────────────────────
-    function goBack() {
-      const newIndex = (currentIndex - 1 + games.length) % games.length;
-      openGame(newIndex);
-    }
-
-    function goNext() {
-      const newIndex = (currentIndex + 1) % games.length;
-      openGame(newIndex);
-    }
-
-    function goToArena() {
-      playerSection.classList.remove('active');
-      gameFrame.src = '';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ─── attach events ────────────────────────────────────────────
-    backBtn.addEventListener('click', goBack);
-    nextBtn.addEventListener('click', goNext);
-    arenaBtn.addEventListener('click', goToArena);
-
-    // Keyboard shortcuts (when player is active)
-    document.addEventListener('keydown', (e) => {
-      if (!playerSection.classList.contains('active')) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
-      if (e.key === 'Escape') { goToArena(); }
-    });
-
-    // ─── init ──────────────────────────────────────────────────────
-    renderGrid();
-    console.log('🎮 Game Arena — redirect on card, play in iframe with Back/Next');
-  </script>
+        // ─── init ──────────────────────────────────────────────────────
+        renderGrid();
+        console.log('🎮 Game Arena — click any card to open full page!');
+        console.log('💡 Keyboard: ← → navigate · ESC arena · F fullscreen');
+    </script>
 
 </body>
 </html>
